@@ -1,0 +1,33 @@
+
+### ⛑ 1. json-server 설치  
+`npm install json-server` 
+
+<br/>
+
+### ⛑ 2. json 파일 생성
+ex) `subscribeNewsData.json` 
+
+<br/>
+
+### ⛑ 3. 생성한 json 파일의 초기 구조 설정  
+ ex)
+
+```js
+  {
+    "subscriptions": []
+  }
+```
+<br/>
+### ⛑ 4. json-server 실행
+
+`npx json-server db.json`  
+ex) `npx json-server ./src/json/subscribeNewsData.json`  
+
+![image](https://github.com/codesquad-members-2024/fe-newsstand/assets/96780693/63a22d80-b224-4fce-8690-1dd50900efcf)
+
+`http://localhost:3000/subscriptions` 주소를 통해 구독 데이터에 접근할 수 있다.
+
+### 🔧 VSC Live Server 자동 렌더링 비활성화 셋팅  
+[🔎](https://kku-jun.tistory.com/47)  
+![image](https://github.com/codesquad-members-2024/fe-newsstand/assets/96780693/888075c5-f6cf-4cb3-a611-4430752b76eb)  
+`subscribeNewsData.json`파일이 갱신될 때 마다 화면이 재 렌더링 되는 걸 해결할 수 있다.
