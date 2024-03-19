@@ -18,6 +18,7 @@ ex) `subscribeNewsData.json`
   }
 ```
 <br/>
+
 ### ⛑ 4. json-server 실행
 
 `npx json-server db.json`  
@@ -26,6 +27,8 @@ ex) `npx json-server ./src/json/subscribeNewsData.json`
 ![image](https://github.com/codesquad-members-2024/fe-newsstand/assets/96780693/63a22d80-b224-4fce-8690-1dd50900efcf)
 
 `http://localhost:3000/subscriptions` 주소를 통해 구독 데이터에 접근할 수 있다.
+
+<br/>
 
 ### 🔧 VSC Live Server 자동 렌더링 비활성화 셋팅  
 [🔎](https://kku-jun.tistory.com/47)  
