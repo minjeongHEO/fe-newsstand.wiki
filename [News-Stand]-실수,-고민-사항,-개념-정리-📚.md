@@ -45,6 +45,7 @@ contentsHeader(뉴스 헤드라인 내용)을 기준으로 중복을 제거해�
 
   document.getElementById('nav-container').appendChild(container);
   ```
+  <br>
 
 ### ✒ CSS 선택자 중 nth-child(N) = 부모안에 모든 요소 중 N번째 요소
 
@@ -58,7 +59,7 @@ contentsHeader(뉴스 헤드라인 내용)을 기준으로 중복을 제거해�
 
   <br>
 
-- innerHTML은 함수처럼 사용이 아니라, 할당해야 한다.
+### ✒ innerHTML은 함수처럼 사용이 아니라, 할당해야 한다.
 
   ```js
   target.innerHTML(navHtml);
@@ -89,7 +90,7 @@ contentsHeader(뉴스 헤드라인 내용)을 기준으로 중복을 제거해�
 
   그래서 `event.target.parentNode` 를 사용하여 id값을 가져올 수 있었다.
   
-<br>
+  <br>
 
 ### ✒ [`Intl.DateTimeFormat`](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat)  
    : 언어에 맞는 날짜 및 시간 서식을 적용하기 위한 객체이다.
@@ -188,7 +189,7 @@ contentsHeader(뉴스 헤드라인 내용)을 기준으로 중복을 제거해�
   - 여기서는 beforeend를 사용하여 ul 요소의 마지막 자식으로 새 li 요소를 추가하는 방식을 선택했다.
   - 이 방법을 통해 기존 내용을 유지하면서 새로운 내용을 추가할 수 있다.
 
-<br>
+  <br>
 
 ### ✒ 같은 뎁스(레벨)의 형제 요소를 찾기 위한 방법
 
@@ -264,7 +265,7 @@ contentsHeader(뉴스 헤드라인 내용)을 기준으로 중복을 제거해�
     (if 문에서) 해당 조건문이 참일 때 실행될 코드 블록을 실행하게 된다.  
     빈 문자열도 falsy값인 걸 잊고있었다!
 
-<br>
+  <br>
 
 ### ✒ 해체 할당(destructuring assignment)
 
@@ -316,6 +317,8 @@ contentsHeader(뉴스 헤드라인 내용)을 기준으로 중복을 제거해�
 
     해체 할당을 할 때 변수에 기본값을 설정할 수도 있다.  
     해당 속성이 객체나 배열에 존재하지 않을 때 유용하다.
+
+  <br>
 
 ### ✒ 클래스 값 대신 아이디 값  
    카테고리에 카테고리 인덱스 번호를 넣어 구분해주려고 번호를 붙여줬었다.  
