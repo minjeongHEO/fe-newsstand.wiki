@@ -415,12 +415,12 @@ response.json()은 실제로 비동기적으로 작동한다.
 파싱된 결과를 포함하는 프로미스를 반환한다.
 
 fetch API를 사용할 때, 네트워크 응답이 도착하면  
-⬇  
-fetch는 Response 객체를 포함하는 프로미스를 해결한다.
-⬇   
+⬇    
+fetch는 Response 객체를 포함하는 프로미스를 해결한다.  
+⬇    
 이 Response 객체는 여러 메서드를 제공하는데,  
-그 중 json() 메서드는 응답 본문을 JSON으로 파싱하고,  
-파싱된 객체를 반환하는 프로미스를 제공한다.
+그 중 json() 메서드는 응답 본문을 JSON으로 파싱하고,   
+파싱된 객체를 반환하는 프로미스를 제공한다.  
 
 ```js
 const response = await fetch('http://localhost:3000/subscriptions');
