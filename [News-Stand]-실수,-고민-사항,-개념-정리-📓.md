@@ -357,4 +357,82 @@ contentsHeader(뉴스 헤드라인 내용)을 기준으로 중복을 제거해�
 
   - `^` : 문자열의 시작
   - `\d+` : 하나 이상의 숫자가 이어져야 함을 의미
-  - `$` : 문자열의 끝
+  - `$` : 문자열의 끝  
+
+  <br>
+
+### ✒ fetch()와 Promise  
+구독할 데이터가 이미 존재하는 지 여부를 알기 위해서
+먼저, `fetch()`를 실행하고 
+그 다음, 그 데이터로 includes()로 존재 여부를 판단해야 했는데,
+
+<b>Promise사용 중 return을 사용하지 않아서 비동기 처리가 제대로 되지 않았다.</b>  
+
+정확히는 fetchSubscriptionsData 함수에서 내부 비동기 작업(fetch 호출 및 그 결과 처리)이 완료될 때까지 기다렸다가  
+그 결과를 외부로 전달하지 않았기 때문에 발생한 문제였다.  
+
+함수 내에서 비동기 작업을 수행하고 이를 await로 기다리더라도,  
+해당 함수가 비동기 작업의 완료를 외부에 알리기 위해서는 작업의 완료를 나타내는 프로미스를 반환해야 한다. 
+
+async 함수는 자동적으로 그 결과를 프로미스로 감싸서 반환하지만,  
+async 함수 내에서 .then() 체인 또는 다른 프로미스 기반 작업을 사용할 경우, 해당 작업들의 완료를 명시적으로 처리하고 <b>결과를 반환하기 위해 return문을 사용해야 한다.</b>  
+
+아래는 Promise를 사용했을 때의 코드이다.
+ 
+```js
+ return new Promise((resolve, reject) => {
+    fetch('http://localhost:3000/subscriptions')
+      .then((response) => response.json())
+      .then((data) => {
+        console.log(data);
+        this.subscriptonsData = data;
+        resolve(); // 데이터 로딩이 완료되면 resolve를 호출
+      })
+      .catch((error) => {
+        console.error(error);
+        reject(error); // 오류 발생 시 reject를 호출
+      });
+  });
+```
+근데 코드의 일관성과 가독성을 위해 async/await로 변경하였다.
+
+이 때, response.json()에는 await를 붙여주지 않아서 에러가 발생했다.
+
+```js
+async function fetchData() {
+  try {
+    const response = await fetch('http://example.com/data');
+    const data = await response.json(); // 비동기적으로 JSON 파싱을 기다림
+    console.log(data); // 파싱된 데이터를 사용
+  } catch (error) {
+    console.error("Fetching data failed:", error);
+  }
+}
+```
+
+response.json()은 실제로 비동기적으로 작동한다.  
+이 메서드는 응답 본문을 JSON으로 파싱하는 작업을 수행하는데, 이 과정이 비동기적으로 이루어지며,  
+파싱된 결과를 포함하는 프로미스를 반환한다.
+
+fetch API를 사용할 때, 네트워크 응답이 도착하면  
+⬇  
+fetch는 Response 객체를 포함하는 프로미스를 해결한다.
+⬇   
+이 Response 객체는 여러 메서드를 제공하는데,  
+그 중 json() 메서드는 응답 본문을 JSON으로 파싱하고,  
+파싱된 객체를 반환하는 프로미스를 제공한다.
+
+```js
+const response = await fetch('http://localhost:3000/subscriptions');
+```
+```js
+🔽 console.log(response);
+```  
+![image](https://github.com/minjeongHEO/fe-newsstand/assets/96780693/b5790ebc-742d-481d-a216-26818fb5a761)
+
+```js
+🔽 console.log(response.json());
+```  
+![image](https://github.com/minjeongHEO/fe-newsstand/assets/96780693/ce5af149-2c13-4d51-a41f-84ab6c982f70)
+
+
