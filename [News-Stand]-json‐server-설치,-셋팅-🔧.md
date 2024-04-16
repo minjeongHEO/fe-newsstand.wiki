@@ -46,6 +46,6 @@ package.json의 scripts 부분에 json-server를 실행하는 명령어를 추�
 ### 🔧 VSC Live Server 자동 렌더링 비활성화 셋팅   
 
 [🔎](https://kku-jun.tistory.com/47)   
-
+`subscribeNewsData.json` 파일이 갱신될 때 마다 화면이 재 렌더링 되는 걸 해결할 수 있다.   
 <img src="https://github.com/codesquad-members-2024/fe-newsstand/assets/96780693/888075c5-f6cf-4cb3-a611-4430752b76eb" width="500"/>  
-`subscribeNewsData.json`파일이 갱신될 때 마다 화면이 재 렌더링 되는 걸 해결할 수 있다.  
+
