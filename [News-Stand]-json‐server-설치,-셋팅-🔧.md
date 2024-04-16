@@ -1,6 +1,7 @@
 
 ### ⛑ 1. json-server 설치  
 `npm install json-server` 
+`yarn add json-server`
 
 <br/>
 
